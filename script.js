@@ -49,18 +49,33 @@ document.querySelectorAll('[data-lightbox]').forEach(button => button.addEventLi
 dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 
-document.querySelectorAll('.copy-analysis-prompt').forEach(button => button.addEventListener('click', async () => {
+async function copyText(text) {
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.setAttribute('readonly', '');
+  field.style.position = 'fixed';
+  field.style.opacity = '0';
+  document.body.appendChild(field);
+  field.select();
+  const copied = document.execCommand('copy');
+  field.remove();
+  if (copied) return;
+  if (!navigator.clipboard) throw new Error('Clipboard API unavailable');
+  await navigator.clipboard.writeText(text);
+}
+
+document.querySelectorAll('.copy-analysis-prompt, .copy-mini-app-prompt').forEach(button => button.addEventListener('click', async () => {
   const prompt = button.dataset.prompt;
   const label = button.querySelector('.copy-label');
   try {
-    await navigator.clipboard.writeText(prompt);
+    await copyText(prompt);
     label.textContent = '已複製，可直接貼上 ✓';
     button.classList.add('copied');
   } catch {
     label.textContent = '請長按提示詞複製';
   }
   setTimeout(() => {
-    label.textContent = '一鍵複製';
+    label.textContent = button.classList.contains('copy-mini-app-prompt') ? '一鍵複製提示詞' : '一鍵複製';
     button.classList.remove('copied');
   }, 1800);
 }));
