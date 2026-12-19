@@ -402,10 +402,26 @@
 
   <footer><span>陳佳釧老師｜推陳初心</span><span>讓 AI 減少操作，把時間還給教學。</span></footer>
 
+  <aside class="class-timer" aria-label="課堂倒數計時器">
+    <button class="timer-toggle" type="button" aria-expanded="true" aria-controls="timer-panel">計時</button>
+    <div id="timer-panel" class="timer-panel">
+      <div class="timer-heading"><strong>課堂倒數</strong><button class="timer-collapse" type="button" aria-label="收合倒數計時器">－</button></div>
+      <div class="timer-display" role="timer" aria-live="polite">05:00</div>
+      <div class="timer-inputs">
+        <label>分鐘<input id="timer-minutes" type="number" min="0" max="99" value="5" inputmode="numeric"></label>
+        <label>秒數<input id="timer-seconds" type="number" min="0" max="59" value="0" inputmode="numeric"></label>
+      </div>
+      <div class="timer-actions">
+        <button class="timer-start" type="button">開始</button>
+        <button class="timer-reset" type="button">重設</button>
+      </div>
+    </div>
+  </aside>
+
   <dialog id="image-dialog" aria-label="原始簡報畫面">
     <button type="button" class="dialog-close" aria-label="關閉">×</button>
     <img src="" alt="放大的原始簡報畫面">
   </dialog>
-  <script src="script.js?v=mini-games-1"></script>
+  <script src="script.js?v=class-timer-1"></script>
 </body>
 </html>
